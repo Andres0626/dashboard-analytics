@@ -1,73 +1,51 @@
-# React + TypeScript + Vite
+# Dashboard Enterprise: Analytics en Tiempo Real
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A production-quality SaaS analytics dashboard built with React 18, TypeScript, and Vite.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **5 interactive pages:** Overview, Revenue, Users, Geography, Forecast
+- **Real-time simulation:** data updates every 2 seconds via an in-memory simulator
+- **24 months of historical data** generated client-side with Faker.js — no backend or API calls required
+- **3 company presets:** Startup ($15k MRR) · Scaleup ($120k MRR) · Enterprise ($800k MRR)
+- **Period comparison:** every KPI shows % change vs. the equivalent prior period
+- **Interactive geo map:** React-Leaflet choropleth with country drill-down to cities
+- **90-day forecast:** linear regression with ±1σ confidence band
+- **Export:** Excel (.xlsx) via SheetJS · PDF via jsPDF + html2canvas
+- **Dark / Light theme:** persisted in localStorage
+- **Responsive:** mobile-first, bottom nav on < 768px
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Layer | Library |
+|-------|---------|
+| Build | Vite + React 18 + TypeScript (strict) |
+| UI | shadcn/ui + Tailwind CSS |
+| Charts | Recharts |
+| State | Zustand |
+| Mock data | Faker.js |
+| Map | React-Leaflet + OpenStreetMap |
+| Animations | Framer Motion |
+| Export | SheetJS + jsPDF |
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open [http://localhost:5173](http://localhost:5173).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Data
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+All data is generated locally. No environment variables or API keys required.
+The dataset covers **24 months of history** with realistic SaaS growth curves.
+Switch between company presets in the top bar to see different scales.
+
+## Build
+
+```bash
+npm run build   # production build
+npm run preview # preview production build locally
 ```

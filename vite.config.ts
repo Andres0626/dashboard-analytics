@@ -7,4 +7,10 @@ export default defineConfig({
   resolve: {
     alias: { '@': path.resolve(__dirname, './src') },
   },
+  css: {
+    transformer: 'postcss',
+  },
+  build: {
+    cssMinify: false,
+  },
 })
