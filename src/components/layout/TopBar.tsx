@@ -1,6 +1,7 @@
 import { CompanyPresetSelector } from '@/components/shared/CompanyPreset'
 import { LiveBadge } from '@/components/shared/LiveBadge'
 import { ThemeToggle } from '@/components/shared/ThemeToggle'
+import { ExportButton } from '@/components/shared/ExportButton'
 
 export function TopBar() {
   return (
@@ -8,6 +9,7 @@ export function TopBar() {
       <CompanyPresetSelector />
       <div className="flex-1" />
       <LiveBadge />
+      <ExportButton />
       <ThemeToggle />
     </header>
   )
