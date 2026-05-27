@@ -1,6 +1,6 @@
 # Dashboard Enterprise: Analytics en Tiempo Real
 
-A production-quality SaaS analytics dashboard built with React 18, TypeScript, and Vite.
+A production-quality SaaS analytics dashboard built with React 19, TypeScript, and Vite.
 
 ## Features
 
@@ -19,7 +19,7 @@ A production-quality SaaS analytics dashboard built with React 18, TypeScript, a
 
 | Layer | Library |
 |-------|---------|
-| Build | Vite + React 18 + TypeScript (strict) |
+| Build | Vite + React 19 + TypeScript (strict) |
 | UI | shadcn/ui + Tailwind CSS |
 | Charts | Recharts |
 | State | Zustand |
