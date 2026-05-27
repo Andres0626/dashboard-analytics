@@ -6,12 +6,16 @@ import { COMPANY_CONFIGS } from '@/data/seeds/companies'
 
 export function useGeoData() {
   const { preset } = useGlobalFilters()
-  const store = useGeoStore()
+  const data = useGeoStore(s => s.data)
+  const view = useGeoStore(s => s.view)
+  const selected = useGeoStore(s => s.selected)
+  const setData = useGeoStore(s => s.setData)
+  const setView = useGeoStore(s => s.setView)
+  const setSelected = useGeoStore(s => s.setSelected)
 
   useEffect(() => {
-    store.setData(generateGeoData(COMPANY_CONFIGS[preset]))
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [preset])
+    setData(generateGeoData(COMPANY_CONFIGS[preset]))
+  }, [preset, setData])
 
-  return store
+  return { data, view, selected, setData, setView, setSelected }
 }

@@ -13,7 +13,8 @@ export async function exportToPDF(elementId: string, filename: string) {
   const el = document.getElementById(elementId)
   if (!el) return
 
-  const canvas = await html2canvas(el, { backgroundColor: null, scale: 2 })
+  const isDark = document.documentElement.classList.contains('dark')
+  const canvas = await html2canvas(el, { backgroundColor: isDark ? '#0c1a2e' : '#f8fafc', scale: 2 })
   const imgData = canvas.toDataURL('image/png')
 
   const pdf = new jsPDF({ orientation: 'landscape', unit: 'px', format: [canvas.width / 2, canvas.height / 2] })

@@ -6,6 +6,8 @@ import { PageTransition } from '@/components/shared/PageTransition'
 export function ForecastPage() {
   const { actual, projected, upperBand, lowerBand, p30, p60, p90 } = useForecast()
 
+  if (actual.length === 0) return <div className="p-6 text-[hsl(var(--muted))]">Loading…</div>
+
   return (
     <PageTransition>
       <div className="p-6 space-y-6">

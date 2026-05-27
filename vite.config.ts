@@ -8,6 +8,8 @@ export default defineConfig({
     alias: { '@': path.resolve(__dirname, './src') },
   },
   css: {
+    // shadcn/ui calendar.tsx uses Tailwind v4 custom-property syntax ([--cell-size:--spacing(7)])
+    // that Lightning CSS (Vite's default minifier) cannot parse — force PostCSS instead
     transformer: 'postcss',
   },
   build: {

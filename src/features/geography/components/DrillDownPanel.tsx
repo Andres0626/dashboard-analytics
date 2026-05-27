@@ -32,8 +32,8 @@ export function DrillDownPanel({ country, onClose }: { country: GeoDataPoint, on
             </tr>
           </thead>
           <tbody>
-            {cities.map(c => (
-              <tr key={c.city} className="border-b border-[hsl(var(--border))]/50">
+            {cities.map((c, i) => (
+              <tr key={`${c.city}-${i}`} className="border-b border-[hsl(var(--border))]/50">
                 <td className="py-1.5">{c.city}</td>
                 <td className="py-1.5 text-right">{c.users.toLocaleString()}</td>
                 <td className="py-1.5 text-right">${c.revenue.toLocaleString()}</td>
